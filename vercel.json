@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "echo tanpa dependensi",
+  "buildCommand": "node scripts/buat-config.js",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/app.html"
+    }
+  ]
+}

@@ -3,6 +3,9 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 
+const DEFAULT_GROQ_API_URL =
+  'https://api.groq.com/openai/v1/chat/completions';
+
 type StudentDraft = {
   nim: string;
   nama: string;
@@ -55,7 +58,7 @@ export class AiService {
 
     try {
       const response = await fetch(
-        'https://api.groq.com/openai/v1/chat/completions',
+        process.env.GROQ_API_URL || DEFAULT_GROQ_API_URL,
         {
           method: 'POST',
           headers: {

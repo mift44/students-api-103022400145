@@ -70,8 +70,10 @@
     <button id="lagi" class="btn-lagi" type="button" hidden></button>
   </div>
 
+  <script src="js/config.js"></script>
   <script src="js/mahasiswa.js"></script>
   <script>
+    const API_URL = window.API_URL || "";
     const PER_HALAMAN = 20;
     let semuaMahasiswa = [];
     let kataKunci = "";
@@ -87,7 +89,7 @@
       const token = document.getElementById("token").value.trim();
       const description = document.getElementById("promptText").value.trim();
       try {
-        const res = await fetch("/ai/parse-student", {
+        const res = await fetch(API_URL + "/ai/parse-student", {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-ai-endpoint-key": token },
           body: JSON.stringify({ description: description })
@@ -119,7 +121,7 @@
         return;
       }
       try {
-        const res = await fetch("/students", {
+        const res = await fetch(API_URL + "/students", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
@@ -139,7 +141,7 @@
     async function hapusData(id) {
       if (!id && id !== 0) return showStatus("ID data tidak ditemukan.", true);
       try {
-        const res = await fetch("/students/" + encodeURIComponent(id), { method: "DELETE" });
+        const res = await fetch(API_URL + "/students/" + encodeURIComponent(id), { method: "DELETE" });
         if (res.ok) {
           showStatus("Data mahasiswa berhasil dihapus.", false);
           loadStudents();
@@ -154,7 +156,7 @@
 
     async function loadStudents() {
       try {
-        const res = await fetch("/students");
+        const res = await fetch(API_URL + "/students");
         if (!res.ok) return;
         const raw = await res.json();
         semuaMahasiswa = Array.isArray(raw) ? raw : (raw.data || []);
